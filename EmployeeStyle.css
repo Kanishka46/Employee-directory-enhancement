@@ -1,0 +1,203 @@
+/* General Styling */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #222;
+}
+
+/* Header */
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* Main Content */
+
+main {
+    padding: 25px 5%;
+}
+
+/* Dashboard Summary */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.summary-card h3 {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.summary-card h2 {
+    margin-top: 10px;
+    color: #1d4ed8;
+    font-size: 28px;
+}
+
+/* Search, Filter and Sort */
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+}
+
+/* Employee Table */
+
+#count {
+    margin-bottom: 15px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+th {
+    background: #172554;
+    color: white;
+}
+
+tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.active {
+    color: green;
+    font-weight: bold;
+}
+
+.inactive {
+    color: red;
+    font-weight: bold;
+}
+
+/* Add Employee Popup */
+
+dialog {
+    border: none;
+    border-radius: 10px;
+    padding: 25px;
+    width: min(90%, 420px);
+    margin: auto;
+}
+
+dialog::backdrop {
+    background: #0008;
+}
+
+#employeeForm {
+    display: grid;
+    gap: 12px;
+}
+
+#employeeForm h2 {
+    margin-bottom: 8px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.form-buttons button {
+    flex: 1;
+}
+
+#closeBtn {
+    background: #64748b;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    header button {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+}

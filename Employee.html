@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Directory</title>
+    <link rel="stylesheet" href="EmployeeStyle.css">
+</head>
+<body>
+
+    <header>
+        <h1>Employee Directory</h1>
+        <button id="addBtn">+ Add Employee</button>
+    </header>
+
+    <main>
+
+        <!-- Dashboard Summary -->
+        <section class="summary">
+
+            <div class="summary-card">
+                <h3>Total Employees</h3>
+                <h2 id="totalEmployees">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Departments</h3>
+                <h2 id="totalDepartments">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Active Employees</h3>
+                <h2 id="activeEmployees">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Search, Filter and Sort -->
+        <section class="controls">
+
+            <input type="text" id="search"
+                placeholder="Search name or ID...">
+
+            <select id="department">
+                <option value="">All Departments</option>
+                <option>IT</option>
+                <option>HR</option>
+                <option>Finance</option>
+                <option>Marketing</option>
+                <option>Sales</option>
+            </select>
+
+            <select id="designation">
+                <option value="">All Designations</option>
+                <option>Developer</option>
+                <option>Tester</option>
+                <option>Manager</option>
+                <option>Designer</option>
+                <option>Analyst</option>
+            </select>
+
+            <select id="status">
+                <option value="">All Status</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <select id="type">
+                <option value="">All Working Types</option>
+                <option>Remote</option>
+                <option>Onsite</option>
+                <option>Hybrid</option>
+            </select>
+
+            <select id="sort">
+                <option value="">Sort By</option>
+                <option value="az">Name (A-Z)</option>
+                <option value="za">Name (Z-A)</option>
+                <option value="expLow">Experience (Low-High)</option>
+                <option value="expHigh">Experience (High-Low)</option>
+            </select>
+
+        </section>
+
+        <!-- Employee Count -->
+        <h3 id="count">Showing employees</h3>
+
+        <!-- Employee Table -->
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Designation</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Experience</th>
+                        <th>Working Type</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employeeList"></tbody>
+            </table>
+
+        </div>
+
+        <!-- Add Employee Popup -->
+        <dialog id="employeeDialog">
+
+            <form id="employeeForm">
+
+                <h2>Add New Employee</h2>
+
+                <input name="name"
+                    placeholder="Employee Name" required>
+
+                <input name="id"
+                    placeholder="Employee ID" required>
+            <select name="Designation" required>
+                    <option value="">Select Designation</option>
+                    <option>Tester</option>
+                    <option>Analyst</option>
+                    <option>HR</option>
+                    <option>Intern</option>
+                    <option>Developer</option>
+                    
+                </select>
+
+                <input name="email"
+                    type="email" placeholder="Email" required>
+
+                <select name="department" required>
+                    <option value="">Select Department</option>
+                    <option>IT</option>
+                    <option>HR</option>
+                    <option>Finance</option>
+                    <option>Marketing</option>
+                    <option>Sales</option>
+                </select>
+
+                <select name="status" required>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <input name="experience"
+                    type="number"
+                    placeholder="Years of Experience"
+                    min="0" max="50" required>
+
+                <select name="type" required>
+                    <option value="">Working Type</option>
+                    <option>Remote</option>
+                    <option>Onsite</option>
+                    <option>Hybrid</option>
+                </select>
+
+                <div class="form-buttons">
+                    <button type="submit">Save Employee</button>
+                    <button type="button" id="closeBtn">Cancel</button>
+                </div>
+
+            </form>
+
+        </dialog>
+
+    </main>
+
+    <script src="EmployeeLogic.js"></script>
+
+</body>
+</html>
